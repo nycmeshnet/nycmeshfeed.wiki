@@ -9,9 +9,27 @@ To create a VirtualBox virtual node based on the firmware,
 * `vagrant init starrychloe/qmp-nycmesh-3.2.1`
 * `vagrant up`
 * `vagrant ssh`
-* `cd nycmesh-qmp-openwrt`
+  * If `vagrant ssh` appears not to work and appears to hang, try `ls` to see if you are in fact logged in but just not seeing a command prompt. `exit` from the guest and create this file, changing the path for your host system:
+  ```
+  $ cat ssh-config
+  Host default
+    HostName 127.0.0.1
+    User vagrant
+    Port 2222
+    UserKnownHostsFile /dev/null
+    StrictHostKeyChecking no
+    PasswordAuthentication no
+    IdentityFile C:/Users/Chloe/workspace/mesh/build/.vagrant/machines/default/virtualbox/private_key
+    IdentitiesOnly yes
+    LogLevel FATAL
+  ```
+  * Then use `ssh -F ssh-config default` to log in.
+
+
+* `cd qmpfw-nycmesh-3.2.1`
 * Build the firmware based on the instructions here: https://github.com/nycmeshnet/nycmeshfeed. However this has already been done.
 * Copy the firmware image back to your host: `cp images/qMp*.bin /vagrant`
+* Exit the guest build box: `exit`
 * `cd ../node`
 * Copy this Vagrantfile into the `node` folder:
 ```
